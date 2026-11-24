@@ -192,7 +192,7 @@ const Msgs = styled.div`
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #F3EDE9 radial-gradient(rgba(111,62,144,.06) 1px, transparent 1px) 0 0 / 18px 18px;
+  background: #F8F3F0 radial-gradient(rgba(111,62,144,.06) 1px, transparent 1px) 0 0 / 18px 18px;
 `;
 
 const pop = keyframes`from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}`;

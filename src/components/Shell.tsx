@@ -46,8 +46,9 @@ const Side = styled.aside`
     top: 0;
     height: 100svh;
     padding: 20px 14px;
-    background: ${({ theme }) => theme.colors.ink};
-    color: rgba(255, 255, 255, .78);
+    background: #FFFFFF;
+    border-right: 1px solid ${({ theme }) => theme.colors.line};
+    color: ${({ theme }) => theme.colors.text};
     overflow-y: auto;
   }
 `;
@@ -57,9 +58,9 @@ const Brand = styled.a`
   align-items: center;
   gap: 10px;
   padding: 4px 8px 18px;
-  b { font-size: 19px; color: #fff; letter-spacing: -.02em; }
+  b { font-size: 19px; color: ${({ theme }) => theme.colors.ink}; letter-spacing: -.02em; }
   b span { font-weight: 300; }
-  small { display: block; font-size: 11.5px; color: rgba(255,255,255,.55); margin-top: -2px; }
+  small { display: block; font-size: 12px; color: ${({ theme }) => theme.colors.muted}; margin-top: -2px; }
 `;
 
 const Group = styled.p`
@@ -68,7 +69,7 @@ const Group = styled.p`
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .62);
+  color: ${({ theme }) => theme.colors.muted};
 `;
 
 const SideLink = styled.a`
@@ -83,11 +84,14 @@ const SideLink = styled.a`
   line-height: 1.3;
   transition: background .2s, color .2s;
   svg { width: 19px; height: 19px; flex-shrink: 0; }
-  @media (hover: hover) { &:hover { background: rgba(255,255,255,.06); color: #fff; } }
+  svg { color: ${({ theme }) => theme.colors.muted}; }
+  @media (hover: hover) { &:hover { background: ${({ theme }) => theme.colors.bg}; color: ${({ theme }) => theme.colors.ink}; } }
   &[aria-current="page"] {
-    color: #fff;
-    background: linear-gradient(135deg, rgba(236,148,83,.28), rgba(111,62,144,.45));
+    color: ${({ theme }) => theme.colors.purple};
+    font-weight: 600;
+    background: ${({ theme }) => theme.gradientSoft};
     box-shadow: inset 3px 0 0 #EC9453;
+    svg { color: ${({ theme }) => theme.colors.purple}; }
   }
   .dot { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #fff; background: #E5484D; }
 `;
@@ -96,12 +100,13 @@ const DemoCard = styled.div`
   margin-top: auto;
   padding: 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .1);
+  background: ${({ theme }) => theme.gradientSoft};
+  border: 1px solid ${({ theme }) => theme.colors.line};
   font-size: 13px;
   line-height: 1.45;
-  b { display: block; color: #fff; margin-bottom: 4px; }
-  button { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #F2A266; min-height: 32px; }
+  color: ${({ theme }) => theme.colors.text};
+  b { display: block; color: ${({ theme }) => theme.colors.ink}; margin-bottom: 4px; }
+  button { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: ${({ theme }) => theme.colors.purple}; min-height: 32px; }
   svg { width: 15px; height: 15px; }
 `;
 
@@ -300,7 +305,7 @@ export function Shell({ route, children }: { route: RouteKey; children: ReactNod
           </div>
           <DemoPill href="#sobre"><i aria-hidden /> Demonstração</DemoPill>
           <User>
-            <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", background: "#3B1F4F", color: "#fff", fontWeight: 700, fontSize: 13 }}>RL</span>
+            <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,#EC9453,#BA726C 50%,#6F3E90)", color: "#fff", fontWeight: 700, fontSize: 13 }}>RL</span>
             <div><b>Dra. Renata</b><span>Administradora</span></div>
           </User>
         </Top>

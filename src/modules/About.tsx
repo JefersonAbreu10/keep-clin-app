@@ -10,15 +10,16 @@ const Hero = styled.section`
   overflow: hidden;
   padding: 28px 22px;
   border-radius: 24px;
-  color: #fff;
-  background: ${({ theme }) => theme.colors.ink};
+  color: ${({ theme }) => theme.colors.ink};
+  background: #fff;
+  border: 1px solid ${({ theme }) => theme.colors.line};
   ${({ theme }) => theme.bp.md} { padding: 40px; }
-  &::after { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -140px; border-radius: 50%; background: ${({ theme }) => theme.gradient}; opacity: .45; filter: blur(30px); }
+  &::after { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -140px; border-radius: 50%; background: ${({ theme }) => theme.gradient}; opacity: .22; filter: blur(40px); }
   > * { position: relative; z-index: 1; }
-  .tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.12); svg { width: 15px; height: 15px; } }
-  h1 { margin-top: 12px; color: #fff; font-size: 26px; max-width: 640px; ${({ theme }) => theme.bp.md} { font-size: 34px; } }
+  .tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #8F4A17; background: #FCEBDD; svg { width: 15px; height: 15px; } }
+  h1 { margin-top: 12px; color: ${({ theme }) => theme.colors.ink}; font-size: 26px; max-width: 640px; ${({ theme }) => theme.bp.md} { font-size: 34px; } }
   h1 span { background: ${({ theme }) => theme.gradient}; -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p { margin-top: 12px; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 680px; }
+  p { margin-top: 12px; font-size: 15.5px; line-height: 1.6; color: ${({ theme }) => theme.colors.text}; max-width: 680px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 `;
 
