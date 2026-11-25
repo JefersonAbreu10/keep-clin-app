@@ -230,7 +230,7 @@ const Composer = styled.form`
   gap: 8px;
   .quick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
   .quick button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: ${({ theme }) => theme.colors.bg}; border: 1px solid ${({ theme }) => theme.colors.line}; svg { width: 13px; height: 13px; color: ${({ theme }) => theme.colors.orange}; } }
-  .row { display: flex; gap: 8px; align-items: flex-end; }
+  .row { display: flex; gap: 8px; align-items: flex-end; padding-right: 70px; ${({ theme }) => theme.bp.lg} { padding-right: 62px; } }
   textarea { flex: 1; resize: none; min-height: 46px; max-height: 120px; padding: 11px 16px; border-radius: 22px; border: 1px solid ${({ theme }) => theme.colors.line}; background: #fff; line-height: 1.4; &:focus { outline: none; border-color: ${({ theme }) => theme.colors.purple}; } }
   .send { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #128C4A; svg { width: 20px; height: 20px; } &:disabled { background: #8FC9A8; } }
 `;

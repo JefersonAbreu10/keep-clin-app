@@ -169,7 +169,8 @@ export function Dashboard() {
 
         <Card $pad={14} $fill>
           <CardHead style={{ marginBottom: 8 }}><h2>Farol do paciente</h2></CardHead>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", flex: 1, minHeight: 0 }}>
+          <Scroll>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
             <Donut size={104} data={lights.map(({ l, n }) => ({ label: lightInfo[l].label, value: n, color: lightInfo[l].color }))}
               center={<div><b style={{ fontSize: 20, color: "#24152F" }}>{Math.round((lights[0].n / patients.length) * 100)}%</b><Muted style={{ display: "block", fontSize: 11.5 }}>no verde</Muted></div>} />
             <ul style={{ flex: 1, minWidth: 120, display: "grid", gap: 6 }}>
@@ -180,7 +181,8 @@ export function Dashboard() {
               ))}
             </ul>
           </div>
-          <Muted style={{ marginTop: 6 }}>Meta: todos no verde</Muted>
+          <Muted style={{ display: "block", marginTop: 8 }}>Meta: todos no verde</Muted>
+          </Scroll>
         </Card>
 
         <Card $pad={14} $fill>

@@ -13,6 +13,8 @@ import { Reports } from "@/modules/Reports";
 import { Team } from "@/modules/Team";
 import { Automation } from "@/modules/Automation";
 import { About } from "@/modules/About";
+import { Luna } from "@/components/Luna";
+import { Welcome } from "@/components/Welcome";
 
 const valid = new Set(routes.map((r) => r.key));
 const readHash = (): RouteKey => {
@@ -50,6 +52,8 @@ export default function Home() {
         {route === "automacao" && <Automation />}
         {route === "sobre" && <About />}
       </Shell>
+      <Luna />
+      <Welcome />
     </StoreProvider>
   );
 }

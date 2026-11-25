@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FiCheck, FiExternalLink, FiInfo } from "react-icons/fi";
 import { Page, Card, Button, LogoMark, Grid, Muted } from "@/components/ui";
+import { openWelcome } from "@/components/Welcome";
 
 const Hero = styled.section`
   position: relative;
@@ -48,6 +49,7 @@ export function About() {
         <div className="btns">
           <Button $v="whatsapp" as="a" href={wa} target="_blank" rel="noopener noreferrer"><FaWhatsapp /> Quero o meu aplicativo</Button>
           <Button $v="ghost" as="a" href="https://linktr.ee/keep.clin.ai" target="_blank" rel="noopener noreferrer"><FiExternalLink /> Conhecer a Keep Clin</Button>
+          <Button $v="soft" onClick={openWelcome}><FiInfo /> O que pode ser automatizado</Button>
         </div>
       </Hero>
 

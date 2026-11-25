@@ -310,7 +310,7 @@ export function Shell({ route, children }: { route: RouteKey; children: ReactNod
   const brand = (
     <Brand href="#painel">
       <LogoMark $size={36}>K</LogoMark>
-      <div><b>Keep <span>Clin</span></b><small>Clínica Bem Viver</small></div>
+      <b>Keep <span>Clin</span></b>
     </Brand>
   );
 

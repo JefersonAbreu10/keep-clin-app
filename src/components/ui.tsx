@@ -398,7 +398,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
           <h2 id={id}>{title}</h2>
           <IconBtn onClick={onClose} aria-label="Fechar"><FiX /></IconBtn>
         </header>
-        <div className="body">{children}</div>
+        <div className="body" tabIndex={0}>{children}</div>
         {footer && <footer>{footer}</footer>}
       </Sheet>
     </Overlay>
