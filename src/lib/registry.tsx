@@ -23,7 +23,9 @@ export default function StyledComponentsRegistry({ children }: { children: React
     </ThemeProvider>
   );
 
-  if (typeof window !== "undefined") return content;
+  // enableVendorPrefixes: o styled-components v6 não gera mais os prefixos -webkit-
+  // por padrão, e o Safari do iPhone ainda depende deles (ex.: backdrop-filter).
+  if (typeof window !== "undefined") return <StyleSheetManager enableVendorPrefixes>{content}</StyleSheetManager>;
 
-  return <StyleSheetManager sheet={sheet.instance}>{content}</StyleSheetManager>;
+  return <StyleSheetManager sheet={sheet.instance} enableVendorPrefixes>{content}</StyleSheetManager>;
 }

@@ -7,6 +7,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   compiler: { styledComponents: true },
+  // Libera abrir o modo de desenvolvimento pelo celular na mesma rede Wi-Fi
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*", "*.local"],
   ...(isPages
     ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
     : { images: { formats: ["image/avif", "image/webp"] } }),

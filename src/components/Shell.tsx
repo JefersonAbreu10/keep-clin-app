@@ -33,10 +33,12 @@ const bottomKeys: RouteKey[] = ["painel", "pacientes", "agenda", "atendimento", 
 /* ---------- estrutura ---------- */
 
 const Wrap = styled.div`
+  min-height: 100vh;
   min-height: 100svh;
   ${({ theme }) => theme.bp.lg} {
     display: grid;
     grid-template-columns: 236px minmax(0, 1fr);
+    height: 100vh;
     height: 100svh;
     overflow: hidden;
   }
@@ -48,6 +50,7 @@ const Side = styled.aside`
   ${({ theme }) => theme.bp.lg} {
     display: flex;
     flex-direction: column;
+    height: 100vh;
     height: 100svh;
     padding: 16px 12px 14px;
     background: #fff;
@@ -123,6 +126,7 @@ const Main = styled.main`
   ${({ theme }) => theme.bp.lg} {
     display: flex;
     flex-direction: column;
+    height: 100vh;
     height: 100svh;
     min-height: 0;
     padding: 0 22px 18px;
