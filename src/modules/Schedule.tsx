@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { FiPlus, FiCheck, FiX, FiUserX, FiClock, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useStore, brl, initials, uid } from "@/lib/store";
 import { iso, addDays, professionals, type Appointment } from "@/data/mock";
-import { Page, PageHead, Card, CardHead, Button, IconBtn, Badge, Avatar, Modal, Field, Grid, Empty, Muted, Row, Segmented } from "@/components/ui";
+import { Page, PageHead, Card, CardHead, Button, IconBtn, Badge, Avatar, Modal, Field, Grid, Empty, Muted, Row, Segmented, Fill, Scroll } from "@/components/ui";
 
 const Week = styled.div`
   display: flex;
@@ -16,14 +16,14 @@ const Week = styled.div`
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
   button {
-    flex: 1 0 64px;
+    flex: 1 0 60px;
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    padding: 10px 6px;
-    border-radius: 16px;
+    padding: 8px 6px;
+    border-radius: 14px;
     background: #fff;
     border: 1px solid ${({ theme }) => theme.colors.line};
     small { font-size: 12px; color: ${({ theme }) => theme.colors.muted}; text-transform: capitalize; }
@@ -34,10 +34,8 @@ const Week = styled.div`
   }
 `;
 
-const Layout = styled.div`
-  display: grid;
-  gap: 14px;
-  ${({ theme }) => theme.bp.lg} { grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+const Layout = styled(Fill)`
+  ${({ theme }) => theme.bp.lg} { grid-template-columns: minmax(0, 1fr) 300px; }
 `;
 
 const Slot = styled.li<{ $st: Appointment["status"] }>`
@@ -111,7 +109,7 @@ export function Schedule() {
         <Button onClick={() => setForm({ id: uid(), patientId: "", date: day, time: "09:00", duration: 40, type: "Consulta", professional: professionals[0], status: "aguardando", value: 250 })}><FiPlus /> Agendar</Button>
       </PageHead>
 
-      <Card $pad={12}>
+      <Card $pad={10} style={{ flexShrink: 0 }}>
         <Row $gap={6}>
           <IconBtn onClick={() => setOffset((o) => o - 7)} aria-label="Semana anterior"><FiChevronLeft /></IconBtn>
           <Week role="group" aria-label="Escolher dia" ref={weekRef}>
@@ -132,11 +130,12 @@ export function Schedule() {
       </Card>
 
       <Layout>
-        <Card>
+        <Card $fill>
           <CardHead style={{ flexWrap: "wrap" }}>
             <h2 style={{ textTransform: "capitalize" }}>{selected}</h2>
             <Segmented label="Profissional" value={prof} onChange={setProf} options={[{ value: "todos", label: "Todos" }, ...professionals.map((p) => ({ value: p, label: p.split(" ").slice(0, 2).join(" ") }))]} />
           </CardHead>
+          <Scroll>
           {list.length === 0 ? <Empty>Nenhuma consulta neste dia. <br /><Button $v="soft" $sm style={{ marginTop: 12 }} onClick={() => setForm({ id: uid(), patientId: "", date: day, time: "09:00", duration: 40, type: "Consulta", professional: professionals[0], status: "aguardando", value: 250 })}><FiPlus /> Agendar consulta</Button></Empty> : (
             <ul>
               {list.map((a) => (
@@ -161,9 +160,10 @@ export function Schedule() {
               ))}
             </ul>
           )}
+          </Scroll>
         </Card>
 
-        <div style={{ display: "grid", gap: 14 }}>
+        <div style={{ display: "grid", gap: 14, alignContent: "start", overflowY: "auto" }}>
           <Card>
             <CardHead><h2>Resumo do dia</h2></CardHead>
             <Grid $min={120} $gap={10}>

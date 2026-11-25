@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { FiUserPlus, FiMail, FiEdit2 } from "react-icons/fi";
 import { useStore, initials, uid } from "@/lib/store";
 import type { Member } from "@/data/mock";
-import { Page, PageHead, Card, Button, Badge, Avatar, Toggle, Modal, Field, Muted, Row, Grid } from "@/components/ui";
+import { Page, PageHead, Card, Button, Badge, Avatar, Toggle, Modal, Field, Muted, Row, Grid, Fill, Scroll } from "@/components/ui";
 
 const modules = ["Painel", "Pacientes", "Agenda", "Atendimento", "Vendas", "Financeiro", "Prontuários", "Relatórios", "Equipe", "Automação"];
 const roleTone = { Administrador: "purple", Profissional: "orange", Secretária: "green", Financeiro: "yellow" } as const;
@@ -54,6 +54,7 @@ export function Team() {
         <Button onClick={() => setForm({ id: uid(), name: "", role: "Secretária", email: "", active: true, access: presets["Secretária"] })}><FiUserPlus /> Convidar</Button>
       </PageHead>
 
+      <Fill><Scroll>
       <Grid $min={280} $gap={12}>
         {team.map((m) => (
           <MemberCard key={m.id} style={m.active ? undefined : { background: "#F8F3F0", borderStyle: "dashed" }}>
@@ -68,8 +69,9 @@ export function Team() {
           </MemberCard>
         ))}
       </Grid>
+      </Scroll></Fill>
 
-      <Card>
+      <Card $pad={14} style={{ flexShrink: 0 }}>
         <h2 style={{ fontSize: 16 }}>Segurança</h2>
         <Muted style={{ display: "block", marginTop: 6, fontSize: 14 }}>Cada pessoa entra com o próprio login, vê só os módulos liberados e todas as ações ficam registradas. Os dados dos pacientes seguem a LGPD.</Muted>
       </Card>

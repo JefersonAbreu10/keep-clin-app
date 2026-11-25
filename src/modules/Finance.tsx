@@ -5,21 +5,21 @@ import styled from "styled-components";
 import { FiPlus, FiArrowDownLeft, FiArrowUpRight, FiCheck } from "react-icons/fi";
 import { useStore, brl, fmtDate, uid } from "@/lib/store";
 import { monthly, type Txn } from "@/data/mock";
-import { Page, PageHead, Card, CardHead, Button, Badge, Bars, Donut, Segmented, Modal, Field, Grid, Muted, Row, Empty } from "@/components/ui";
+import { Page, PageHead, Card, CardHead, Button, Badge, Bars, Donut, Segmented, Modal, Field, Grid, Muted, Row, Empty, Fill, Scroll } from "@/components/ui";
 
 const Kpis = styled.div`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  ${({ theme }) => theme.bp.lg} { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  ${({ theme }) => theme.bp.lg} { grid-template-columns: repeat(4, 1fr); gap: 14px; flex-shrink: 0; }
   b { display: block; font-size: 21px; color: ${({ theme }) => theme.colors.ink}; line-height: 1.2; ${({ theme }) => theme.bp.md} { font-size: 25px; } }
   span { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
 `;
 
-const Two = styled.div`
-  display: grid;
-  gap: 14px;
-  ${({ theme }) => theme.bp.lg} { grid-template-columns: 1.4fr 1fr; gap: 20px; }
+const Two = styled(Fill)`
+  ${({ theme }) => theme.bp.md} { grid-template-columns: 1fr 1fr; }
+  ${({ theme }) => theme.bp.lg} { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .left { display: grid; gap: 14px; min-height: 0; ${({ theme }) => theme.bp.lg} { grid-template-rows: 1fr 1fr; } }
 `;
 
 const TxList = styled.ul`
@@ -85,11 +85,12 @@ export function Finance() {
       </Kpis>
 
       <Two>
-        <Card>
+        <div className="left">
+        <Card $fill>
           <CardHead><h2>Entradas x saídas</h2><Row $gap={12}><Muted><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "#B07090", marginRight: 6 }} />Entradas</Muted><Muted><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "#E3D6DE", marginRight: 6 }} />Saídas</Muted></Row></CardHead>
-          <Bars data={monthly.map((m) => ({ label: m.m, a: m.in, b: m.out }))} fmt={(v) => brl(v)} height={200} />
+          <div style={{ flex: 1, minHeight: 0, display: "flex" }}><div style={{ width: "100%", alignSelf: "stretch" }}><Bars data={monthly.map((m) => ({ label: m.m, a: m.in, b: m.out }))} fmt={(v) => brl(v)} height={160} /></div></div>
         </Card>
-        <Card>
+        <Card $fill>
           <CardHead><h2>Despesas por categoria</h2></CardHead>
           <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             <Donut size={130} data={byCat} center={<b style={{ color: "#24152F", fontSize: 14 }}>{brl(byCat.reduce((s, c) => s + c.value, 0))}</b>} />
@@ -102,13 +103,14 @@ export function Finance() {
             </ul>
           </div>
         </Card>
-      </Two>
+        </div>
 
-      <Card>
+      <Card $fill>
         <CardHead style={{ flexWrap: "wrap" }}>
           <h2>Lançamentos</h2>
           <Segmented label="Filtrar lançamentos" value={f} onChange={setF} options={[{ value: "todos", label: "Todos" }, { value: "entrada", label: "Entradas" }, { value: "saida", label: "Saídas" }, { value: "aberto", label: "Em aberto" }]} />
         </CardHead>
+        <Scroll>
         {list.length === 0 ? <Empty>Nenhum lançamento.</Empty> : (
           <TxList>
             {list.map((t) => (
@@ -127,7 +129,9 @@ export function Finance() {
             ))}
           </TxList>
         )}
+        </Scroll>
       </Card>
+      </Two>
 
       {form && (
         <Modal title="Novo lançamento" onClose={() => setForm(null)} footer={<><Button $v="ghost" onClick={() => setForm(null)}>Cancelar</Button><Button onClick={save}>Salvar</Button></>}>

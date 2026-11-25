@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import styled, { keyframes } from "styled-components";
 import {
   FiGrid, FiUsers, FiCalendar, FiMessageCircle, FiTrendingUp, FiDollarSign, FiFileText,
-  FiBarChart2, FiShield, FiZap, FiInfo, FiMoreHorizontal, FiX, FiRotateCcw, FiExternalLink,
+  FiBarChart2, FiShield, FiZap, FiInfo, FiMenu, FiX, FiRotateCcw, FiExternalLink,
 } from "react-icons/fi";
 import { LogoMark, IconBtn } from "./ui";
 import { useStore } from "@/lib/store";
@@ -24,17 +24,23 @@ export const routes: { key: RouteKey; label: string; short: string; Icon: IconTy
   { key: "prontuarios", label: "Prontuários", short: "Prontuários", Icon: FiFileText, group: "Clínica" },
   { key: "relatorios", label: "Relatórios", short: "Relatórios", Icon: FiBarChart2, group: "Clínica" },
   { key: "equipe", label: "Equipe e acessos", short: "Equipe", Icon: FiShield, group: "Configurações" },
-  { key: "automacao", label: "Automação e notificações", short: "Automação", Icon: FiZap, group: "Configurações" },
-  { key: "sobre", label: "Sobre esta demonstração", short: "Sobre", Icon: FiInfo, group: "Configurações" },
+  { key: "automacao", label: "Automação", short: "Automação", Icon: FiZap, group: "Configurações" },
+  { key: "sobre", label: "Sobre a demonstração", short: "Sobre", Icon: FiInfo, group: "Configurações" },
 ];
 
-const bottomKeys: RouteKey[] = ["painel", "agenda", "atendimento", "vendas"];
+const bottomKeys: RouteKey[] = ["painel", "pacientes", "agenda", "atendimento", "vendas"];
 
-/* ---------- estilos ---------- */
+/* ---------- estrutura ---------- */
 
 const Wrap = styled.div`
   min-height: 100svh;
-  ${({ theme }) => theme.bp.lg} { display: grid; grid-template-columns: 264px 1fr; }
+  ${({ theme }) => theme.bp.lg} {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    height: 100svh;
+    overflow: hidden;
+  }
+  ${({ theme }) => theme.bp.xl} { grid-template-columns: 252px minmax(0, 1fr); }
 `;
 
 const Side = styled.aside`
@@ -42,49 +48,48 @@ const Side = styled.aside`
   ${({ theme }) => theme.bp.lg} {
     display: flex;
     flex-direction: column;
-    position: sticky;
-    top: 0;
     height: 100svh;
-    padding: 20px 14px;
-    background: #FFFFFF;
+    padding: 16px 12px 14px;
+    background: #fff;
     border-right: 1px solid ${({ theme }) => theme.colors.line};
-    color: ${({ theme }) => theme.colors.text};
     overflow-y: auto;
+    scrollbar-width: thin;
   }
 `;
 
+/* Itens do menu (usados no menu lateral e no menu hambúrguer) */
 const Brand = styled.a`
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 8px 18px;
-  b { font-size: 19px; color: ${({ theme }) => theme.colors.ink}; letter-spacing: -.02em; }
+  padding: 2px 8px 12px;
+  b { font-size: 18px; color: ${({ theme }) => theme.colors.ink}; letter-spacing: -.02em; }
   b span { font-weight: 300; }
   small { display: block; font-size: 12px; color: ${({ theme }) => theme.colors.muted}; margin-top: -2px; }
 `;
 
 const Group = styled.p`
-  margin: 14px 10px 6px;
-  font-size: 11.5px;
+  margin: 10px 10px 4px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.muted};
 `;
 
-const SideLink = styled.a`
+const NavLink = styled.a`
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 9px 12px;
+  gap: 11px;
+  min-height: 40px;
+  padding: 7px 12px;
   border-radius: 12px;
   font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.3;
-  transition: background .2s, color .2s;
-  svg { width: 19px; height: 19px; flex-shrink: 0; }
-  svg { color: ${({ theme }) => theme.colors.muted}; }
+  line-height: 1.25;
+  color: ${({ theme }) => theme.colors.text};
+  transition: background .15s, color .15s;
+  svg { width: 19px; height: 19px; flex-shrink: 0; color: ${({ theme }) => theme.colors.muted}; }
   @media (hover: hover) { &:hover { background: ${({ theme }) => theme.colors.bg}; color: ${({ theme }) => theme.colors.ink}; } }
   &[aria-current="page"] {
     color: ${({ theme }) => theme.colors.purple};
@@ -93,28 +98,46 @@ const SideLink = styled.a`
     box-shadow: inset 3px 0 0 #EC9453;
     svg { color: ${({ theme }) => theme.colors.purple}; }
   }
-  .dot { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #fff; background: #E5484D; }
+  .dot { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #fff; background: #C9353A; }
 `;
 
 const DemoCard = styled.div`
   margin-top: auto;
-  padding: 14px;
-  border-radius: 16px;
+  padding: 12px;
+  border-radius: 14px;
   background: ${({ theme }) => theme.gradientSoft};
   border: 1px solid ${({ theme }) => theme.colors.line};
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 12.5px;
+  line-height: 1.4;
   color: ${({ theme }) => theme.colors.text};
-  b { display: block; color: ${({ theme }) => theme.colors.ink}; margin-bottom: 4px; }
-  button { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: ${({ theme }) => theme.colors.purple}; min-height: 32px; }
-  svg { width: 15px; height: 15px; }
+  b { display: block; color: ${({ theme }) => theme.colors.ink}; margin-bottom: 2px; font-size: 13px; }
+  button { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: ${({ theme }) => theme.colors.purple}; min-height: 32px; }
+  svg { width: 14px; height: 14px; }
 `;
 
 const Main = styled.main`
   min-width: 0;
-  padding: 0 14px calc(92px + env(safe-area-inset-bottom, 0px));
-  ${({ theme }) => theme.bp.md} { padding: 0 24px 100px; }
-  ${({ theme }) => theme.bp.lg} { padding: 0 32px 40px; }
+  padding: 0 14px calc(86px + env(safe-area-inset-bottom, 0px));
+  ${({ theme }) => theme.bp.md} { padding: 0 22px 96px; }
+  ${({ theme }) => theme.bp.lg} {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 0;
+    padding: 0 22px 18px;
+  }
+  ${({ theme }) => theme.bp.xl} { padding: 0 28px 20px; }
+`;
+
+const Content = styled.div`
+  ${({ theme }) => theme.bp.lg} {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* só em telas muito baixas */
+    scrollbar-width: thin;
+  }
 `;
 
 const Top = styled.header`
@@ -123,18 +146,20 @@ const Top = styled.header`
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0 -14px 14px;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
-  background: rgba(248, 243, 240, .88);
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+  background: rgba(248, 243, 240, .9);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
-  ${({ theme }) => theme.bp.md} { margin: 0 -24px 20px; padding: 12px 24px; }
-  ${({ theme }) => theme.bp.lg} { margin: 0 -32px 24px; padding: 14px 32px; }
+  ${({ theme }) => theme.bp.md} { margin: 0 -22px 16px; padding: 10px 22px; }
+  ${({ theme }) => theme.bp.lg} { position: static; flex-shrink: 0; margin: 0 -22px 14px; padding: 10px 22px; min-height: 60px; }
+  ${({ theme }) => theme.bp.xl} { margin: 0 -28px 16px; padding: 10px 28px; }
+  .menu { ${({ theme }) => theme.bp.lg} { display: none; } }
   .title { flex: 1; min-width: 0; }
   .title b { display: block; font-size: 15px; color: ${({ theme }) => theme.colors.ink}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .title small { display: block; font-size: 12px; color: ${({ theme }) => theme.colors.muted}; }
-  .mobile-logo { ${({ theme }) => theme.bp.lg} { display: none; } }
+  .title small { display: block; font-size: 12px; color: ${({ theme }) => theme.colors.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title small::first-letter { text-transform: uppercase; }
 `;
 
 const DemoPill = styled.a`
@@ -149,7 +174,8 @@ const DemoPill = styled.a`
   color: #8F4A17;
   background: #FCEBDD;
   white-space: nowrap;
-  i { width: 7px; height: 7px; border-radius: 50%; background: #EC9453; }
+  i { width: 7px; height: 7px; border-radius: 50%; background: #EC9453; flex-shrink: 0; }
+  @media (max-width: 380px) { span { display: none; } padding: 0 11px; }
 `;
 
 const User = styled.div`
@@ -160,33 +186,35 @@ const User = styled.div`
     gap: 10px;
     padding-left: 12px;
     border-left: 1px solid ${({ theme }) => theme.colors.line};
-    font-size: 13px;
-    b { display: block; color: ${({ theme }) => theme.colors.ink}; font-size: 14px; }
+    font-size: 12.5px;
+    b { display: block; color: ${({ theme }) => theme.colors.ink}; font-size: 13.5px; }
     span { color: ${({ theme }) => theme.colors.muted}; }
+    .av { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px; background: ${({ theme }) => theme.gradient}; }
   }
 `;
 
+/* Barra inferior (celular e tablet) */
 const Bottom = styled.nav`
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 60;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-  background: rgba(255, 255, 255, .94);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, .95);
   backdrop-filter: blur(16px);
   border-top: 1px solid ${({ theme }) => theme.colors.line};
   ${({ theme }) => theme.bp.lg} { display: none; }
-  a, button {
+  a {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 54px;
+    min-height: 56px;
     border-radius: 14px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     color: ${({ theme }) => theme.colors.muted};
     svg { width: 22px; height: 22px; }
@@ -196,44 +224,41 @@ const Bottom = styled.nav`
       background: ${({ theme }) => theme.gradient};
     }
   }
-  .dot { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 10.5px; display: grid; place-items: center; color: #fff; background: #E5484D; }
+  .dot { position: absolute; top: 5px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 10.5px; display: grid; place-items: center; color: #fff; background: #C9353A; }
 `;
 
-const slide = keyframes`from{transform:translateY(100%)}to{transform:none}`;
-const MoreSheet = styled.div`
+/* Menu hambúrguer (gaveta lateral) */
+const fade = keyframes`from{opacity:0}to{opacity:1}`;
+const slideIn = keyframes`from{transform:translateX(-100%)}to{transform:none}`;
+const Drawer = styled.div`
   position: fixed;
   inset: 0;
-  z-index: 90;
-  display: flex;
-  align-items: flex-end;
-  background: rgba(36, 21, 47, .45);
+  z-index: 95;
+  background: rgba(36, 21, 47, .42);
+  animation: ${fade} .2s ease;
   ${({ theme }) => theme.bp.lg} { display: none; }
-  .sheet {
-    width: 100%;
-    max-height: 86svh;
-    overflow-y: auto;
-    padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
-    border-radius: 24px 24px 0 0;
+  .panel {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: min(86vw, 330px);
+    display: flex;
+    flex-direction: column;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));
     background: #fff;
-    animation: ${slide} .25s cubic-bezier(.2,.8,.2,1);
+    box-shadow: ${({ theme }) => theme.shadow.lg};
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: ${slideIn} .25s cubic-bezier(.2,.8,.2,1);
   }
-  .head { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 8px; h2 { font-size: 18px; } }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .grid a {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    min-height: 92px; padding: 10px 6px; border-radius: 16px; text-align: center;
-    font-size: 13px; font-weight: 600; color: ${({ theme }) => theme.colors.ink};
-    background: ${({ theme }) => theme.colors.bg}; border: 1px solid ${({ theme }) => theme.colors.line};
-    svg { width: 24px; height: 24px; color: ${({ theme }) => theme.colors.purple}; }
-    &[aria-current="page"] { border-color: ${({ theme }) => theme.colors.purple}; background: ${({ theme }) => theme.colors.blueSoft}; }
-  }
-  .reset { margin-top: 14px; width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; font-weight: 600; font-size: 14px; color: ${({ theme }) => theme.colors.muted}; background: ${({ theme }) => theme.colors.soft}; svg { width: 16px; height: 16px; } }
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .foot { margin-top: 14px; display: grid; gap: 8px; }
+  .foot button, .foot a { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; font-size: 14px; font-weight: 600; color: ${({ theme }) => theme.colors.text}; background: ${({ theme }) => theme.colors.bg}; svg { width: 16px; height: 16px; } }
 `;
 
 const Toast = styled.div`
   position: fixed;
   left: 50%;
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   z-index: 120;
   transform: translateX(-50%);
   max-width: calc(100vw - 32px);
@@ -244,75 +269,80 @@ const Toast = styled.div`
   font-size: 14px;
   font-weight: 500;
   box-shadow: ${({ theme }) => theme.shadow.lg};
-  ${({ theme }) => theme.bp.lg} { bottom: 28px; }
+  ${({ theme }) => theme.bp.lg} { bottom: 24px; }
 `;
 
 /* ---------- componente ---------- */
 
 export function Shell({ route, children }: { route: RouteKey; children: ReactNode }) {
   const { chats, reset, toast, toastMsg } = useStore();
-  const [more, setMore] = useState(false);
+  const [menu, setMenu] = useState(false);
   const current = routes.find((r) => r.key === route)!;
   const unread = (k: "atendimento" | "vendas") => chats.filter((c) => c.kind === k).reduce((s, c) => s + c.unread, 0);
   const badge = (k: RouteKey) => (k === "atendimento" || k === "vendas" ? unread(k) : 0);
 
-  useEffect(() => { setMore(false); }, [route]);
+  useEffect(() => { setMenu(false); }, [route]);
   useEffect(() => {
-    if (!more) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMore(false);
+    if (!menu) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [more]);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  }, [menu]);
 
   const today = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const doReset = () => { reset(); toast("Demonstração restaurada"); };
-  let lastGroup = "";
+
+  const nav = (
+    <nav aria-label="Módulos">
+      {routes.map((r, i) => (
+        <div key={r.key}>
+          {(i === 0 || routes[i - 1].group !== r.group) && <Group>{r.group}</Group>}
+          <NavLink href={`#${r.key}`} aria-current={route === r.key ? "page" : undefined}>
+            <r.Icon aria-hidden /> {r.label}
+            {badge(r.key) > 0 && <span className="dot" aria-label={`${badge(r.key)} não lidas`}>{badge(r.key)}</span>}
+          </NavLink>
+        </div>
+      ))}
+    </nav>
+  );
+
+  const brand = (
+    <Brand href="#painel">
+      <LogoMark $size={36}>K</LogoMark>
+      <div><b>Keep <span>Clin</span></b><small>Clínica Bem Viver</small></div>
+    </Brand>
+  );
 
   return (
     <Wrap>
       <Side aria-label="Menu principal">
-        <Brand href="#painel">
-          <LogoMark $size={38}>K</LogoMark>
-          <div><b>Keep <span>Clin</span></b><small>Clínica Bem Viver</small></div>
-        </Brand>
-        <nav>
-          {routes.map((r) => {
-            const g = r.group !== lastGroup ? (lastGroup = r.group) : null;
-            return (
-              <div key={r.key}>
-                {g && <Group>{g}</Group>}
-                <SideLink href={`#${r.key}`} aria-current={route === r.key ? "page" : undefined}>
-                  <r.Icon aria-hidden /> {r.label}
-                  {badge(r.key) > 0 && <span className="dot" aria-label={`${badge(r.key)} não lidas`}>{badge(r.key)}</span>}
-                </SideLink>
-              </div>
-            );
-          })}
-        </nav>
+        {brand}
+        {nav}
         <DemoCard>
           <b>Versão demonstrativa</b>
-          Os dados são fictícios. Criamos o aplicativo sob medida para a rotina da sua clínica.
-          <button onClick={doReset}><FiRotateCcw aria-hidden /> Restaurar dados de exemplo</button>
+          Dados fictícios. Criamos o aplicativo sob medida para a sua clínica.
+          <button onClick={doReset}><FiRotateCcw aria-hidden /> Restaurar exemplo</button>
         </DemoCard>
       </Side>
 
       <Main>
         <Top>
-          <span className="mobile-logo"><LogoMark $size={34}>K</LogoMark></span>
+          <IconBtn className="menu" onClick={() => setMenu(true)} aria-label="Abrir menu" aria-haspopup="dialog" aria-expanded={menu}><FiMenu /></IconBtn>
           <div className="title">
             <b>{current.label}</b>
             <small>{today}</small>
           </div>
-          <DemoPill href="#sobre"><i aria-hidden /> Demonstração</DemoPill>
+          <DemoPill href="#sobre" aria-label="Demonstração: saiba mais"><i aria-hidden /><span>Demonstração</span></DemoPill>
           <User>
-            <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,#EC9453,#BA726C 50%,#6F3E90)", color: "#fff", fontWeight: 700, fontSize: 13 }}>RL</span>
+            <span className="av">RL</span>
             <div><b>Dra. Renata</b><span>Administradora</span></div>
           </User>
         </Top>
-        {children}
+        <Content>{children}</Content>
       </Main>
 
-      <Bottom aria-label="Navegação">
+      <Bottom aria-label="Atalhos">
         {bottomKeys.map((k) => {
           const r = routes.find((x) => x.key === k)!;
           return (
@@ -323,29 +353,22 @@ export function Shell({ route, children }: { route: RouteKey; children: ReactNod
             </a>
           );
         })}
-        <button onClick={() => setMore(true)} aria-haspopup="dialog" aria-current={!bottomKeys.includes(route) ? "page" : undefined}>
-          <FiMoreHorizontal aria-hidden /> Mais
-        </button>
       </Bottom>
 
-      {more && (
-        <MoreSheet onMouseDown={(e) => e.target === e.currentTarget && setMore(false)}>
-          <div className="sheet" role="dialog" aria-modal="true" aria-label="Todos os módulos">
+      {menu && (
+        <Drawer onMouseDown={(e) => e.target === e.currentTarget && setMenu(false)}>
+          <div className="panel" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="head">
-              <h2>Módulos</h2>
-              <IconBtn onClick={() => setMore(false)} aria-label="Fechar"><FiX /></IconBtn>
+              {brand}
+              <IconBtn onClick={() => setMenu(false)} aria-label="Fechar menu"><FiX /></IconBtn>
             </div>
-            <div className="grid">
-              {routes.map((r) => (
-                <a key={r.key} href={`#${r.key}`} aria-current={route === r.key ? "page" : undefined}>
-                  <r.Icon aria-hidden /> {r.short}
-                </a>
-              ))}
+            {nav}
+            <div className="foot">
+              <button onClick={doReset}><FiRotateCcw aria-hidden /> Restaurar dados de exemplo</button>
+              <a href="https://linktr.ee/keep.clin.ai" target="_blank" rel="noopener noreferrer"><FiExternalLink aria-hidden /> Conhecer a Keep Clin</a>
             </div>
-            <button className="reset" onClick={doReset}><FiRotateCcw aria-hidden /> Restaurar dados de exemplo</button>
-            <a className="reset" style={{ marginTop: 8 }} href="https://linktr.ee/keep.clin.ai" target="_blank" rel="noopener noreferrer"><FiExternalLink aria-hidden /> Voltar para a Keep Clin</a>
           </div>
-        </MoreSheet>
+        </Drawer>
       )}
 
       {toastMsg && <Toast role="status">{toastMsg}</Toast>}

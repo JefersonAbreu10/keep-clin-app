@@ -18,7 +18,12 @@ export type Patient = {
   spent: number;
   notes: string;
   tags: string[];
+  proNotes?: ProNote[];
+  files?: Attachment[];
 };
+
+export type ProNote = { id: string; by: string; at: string; text: string };
+export type Attachment = { id: string; name: string; kind: "Exame" | "Imagem" | "Documento" | "Termo"; at: string; size: string; sentAt?: string };
 
 export type Appointment = {
   id: string;
@@ -65,6 +70,7 @@ export type MedicalRecord = {
   notes: string;
   items: RecordItem[];
   signed?: { by: string; at: string; image: string };
+  sentAt?: string;
 };
 
 export type Member = {
@@ -95,10 +101,10 @@ const T = (n: number) => iso(addDays(today, n));
 export const professionals = ["Dra. Renata Lima", "Dr. Paulo Mendes", "Dra. Camila Rocha"];
 
 export const patients: Patient[] = [
-  { id: "p1", name: "Ana Paula Souza", phone: "(85) 98812-3401", email: "ana.souza@email.com", birth: "1991-04-12", cpf: "***.412.***-07", origin: "Instagram", plan: "Particular", light: "verde", lastVisit: T(-12), nextVisit: T(0), visits: 6, spent: 2140, notes: "Prefere horários pela manhã.", tags: ["Fidelizada"] },
+  { id: "p1", name: "Ana Paula Souza", phone: "(85) 98812-3401", email: "ana.souza@email.com", birth: "1991-04-12", cpf: "***.412.***-07", origin: "Instagram", plan: "Particular", light: "verde", lastVisit: T(-12), nextVisit: T(0), visits: 6, spent: 2140, notes: "Prefere horários pela manhã.", tags: ["Fidelizada"], proNotes: [{ id: "n1", by: "Dra. Renata Lima", at: T(-12), text: "Paciente relata melhora significativa. Manter o tratamento atual e reavaliar em 30 dias." }, { id: "n2", by: "Dra. Renata Lima", at: T(-40), text: "Primeira consulta. Queixa principal bem definida, sem alergias conhecidas." }], files: [{ id: "f1", name: "Hemograma completo.pdf", kind: "Exame", at: T(-14), size: "312 KB", sentAt: T(-14) }, { id: "f2", name: "Termo de consentimento.pdf", kind: "Termo", at: T(-40), size: "128 KB", sentAt: T(-40) }] },
   { id: "p2", name: "Marcos Dias", phone: "(85) 99731-5502", email: "marcos.dias@email.com", birth: "1985-09-30", cpf: "***.903.***-11", origin: "Google", plan: "Convênio", light: "verde", lastVisit: T(-30), nextVisit: T(0), visits: 4, spent: 980, notes: "Retorno trimestral.", tags: ["Retorno"] },
   { id: "p3", name: "Beatriz Nunes", phone: "(85) 98450-7703", email: "bia.nunes@email.com", birth: "1998-01-22", cpf: "***.122.***-45", origin: "Indicação", plan: "Particular", light: "amarelo", lastVisit: T(-48), nextVisit: T(0), visits: 1, spent: 250, notes: "Primeira consulta, veio por indicação da Ana Paula.", tags: ["Novo"] },
-  { id: "p4", name: "Thiago Melo", phone: "(85) 99120-8804", email: "thiago.melo@email.com", birth: "1979-11-05", cpf: "***.051.***-90", origin: "Site", plan: "Particular", light: "verde", lastVisit: T(-7), nextVisit: T(0), visits: 9, spent: 4320, notes: "Paciente de procedimento contínuo.", tags: ["VIP"] },
+  { id: "p4", name: "Thiago Melo", phone: "(85) 99120-8804", email: "thiago.melo@email.com", birth: "1979-11-05", cpf: "***.051.***-90", origin: "Site", plan: "Particular", light: "verde", lastVisit: T(-7), nextVisit: T(0), visits: 9, spent: 4320, notes: "Paciente de procedimento contínuo.", tags: ["VIP"], proNotes: [{ id: "n3", by: "Dra. Camila Rocha", at: T(-7), text: "Sessão 9 sem intercorrências. Boa resposta ao procedimento." }], files: [{ id: "f3", name: "Foto evolução sessão 9.jpg", kind: "Imagem", at: T(-7), size: "1,2 MB" }] },
   { id: "p5", name: "Luiza Costa", phone: "(85) 98877-9905", email: "luiza.costa@email.com", birth: "2001-06-18", cpf: "***.618.***-33", origin: "Instagram", plan: "Particular", light: "amarelo", lastVisit: T(-60), nextVisit: T(1), visits: 2, spent: 600, notes: "Não respondeu à última pesquisa de satisfação.", tags: [] },
   { id: "p6", name: "Roberto Alves", phone: "(85) 99654-1006", email: "roberto.alves@email.com", birth: "1968-02-27", cpf: "***.227.***-02", origin: "Indicação", plan: "Convênio", light: "vermelho", lastVisit: T(-95), visits: 5, spent: 1450, notes: "Faltou nas duas últimas consultas.", tags: ["Reagendar"] },
   { id: "p7", name: "Fernanda Souza", phone: "(85) 98123-4507", email: "fernanda.s@email.com", birth: "1993-08-09", cpf: "***.809.***-61", origin: "WhatsApp", plan: "Particular", light: "critico", lastVisit: T(-150), visits: 3, spent: 890, notes: "Reclamou do tempo de espera. Prioridade de contato.", tags: ["Prioridade"] },
@@ -203,7 +209,7 @@ export const records: MedicalRecord[] = [
   { id: "r1", patientId: "p1", date: T(-12), kind: "Receituário", title: "Receita · uso contínuo", notes: "Manter acompanhamento em 30 dias.", items: [
     { drug: "Medicamento A 500 mg", dose: "1 comprimido", usage: "De 12 em 12 horas, por 7 dias" },
     { drug: "Medicamento B 10 mg", dose: "1 comprimido", usage: "À noite, por 30 dias" },
-  ], signed: { by: "Dra. Renata Lima", at: T(-12), image: "" } },
+  ], signed: { by: "Dra. Renata Lima", at: T(-12), image: "" }, sentAt: T(-12) },
   { id: "r2", patientId: "p4", date: T(-7), kind: "Evolução", title: "Evolução · sessão 9", notes: "Boa resposta ao procedimento. Sem intercorrências. Próxima sessão em 15 dias.", items: [] },
   { id: "r3", patientId: "p3", date: T(0), kind: "Receituário", title: "Receita · avaliação inicial", notes: "", items: [
     { drug: "Medicamento C 20 mg", dose: "1 cápsula", usage: "Em jejum, por 14 dias" },

@@ -25,7 +25,7 @@ const initial = (): State => ({
   waConnected: { atendimento: false, vendas: false },
 });
 
-const KEY = "keepclin-demo-v1";
+const KEY = "keepclin-demo-v2";
 
 type Ctx = State & {
   set: <K extends keyof State>(key: K, value: State[K] | ((prev: State[K]) => State[K])) => void;

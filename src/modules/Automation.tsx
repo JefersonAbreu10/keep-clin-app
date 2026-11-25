@@ -6,7 +6,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { FiMail, FiMessageSquare, FiClock, FiEye, FiBell } from "react-icons/fi";
 import { useStore } from "@/lib/store";
 import type { Automation as Auto } from "@/data/mock";
-import { Page, PageHead, Card, Button, Badge, Toggle, Modal, Muted, Row, Grid } from "@/components/ui";
+import { Page, PageHead, Card, Button, Badge, Toggle, Modal, Muted, Row, Grid, Fill, Scroll } from "@/components/ui";
 
 const previews: Record<string, string> = {
   n1: "Olá, Ana Paula! 😊 Sua consulta com a Dra. Renata está marcada para amanhã às 09:20. Responda 1 para confirmar ou 2 para remarcar.",
@@ -53,12 +53,13 @@ export function Automation() {
     <Page>
       <PageHead title="Automação e notificações" sub="Mensagens que saem sozinhas, no momento certo." />
 
-      <Grid $min={200} $gap={10}>
-        <Card><Muted>Automações ativas</Muted><div style={{ fontSize: 24, fontWeight: 700, color: "#24152F" }}>{on.length} de {automations.length}</div></Card>
-        <Card><Muted>Mensagens enviadas no mês</Muted><div style={{ fontSize: 24, fontWeight: 700, color: "#24152F" }}>{automations.reduce((s, a) => s + a.sent, 0).toLocaleString("pt-BR")}</div></Card>
-        <Card><Muted>Horas de trabalho poupadas</Muted><div style={{ fontSize: 24, fontWeight: 700, color: "#157A50" }}>≈ 38 h</div></Card>
+      <Grid $min={200} $gap={10} style={{ flexShrink: 0 }}>
+        <Card $pad={12}><Muted>Automações ativas</Muted><div style={{ fontSize: 24, fontWeight: 700, color: "#24152F" }}>{on.length} de {automations.length}</div></Card>
+        <Card $pad={12}><Muted>Mensagens enviadas no mês</Muted><div style={{ fontSize: 24, fontWeight: 700, color: "#24152F" }}>{automations.reduce((s, a) => s + a.sent, 0).toLocaleString("pt-BR")}</div></Card>
+        <Card $pad={12}><Muted>Horas de trabalho poupadas</Muted><div style={{ fontSize: 24, fontWeight: 700, color: "#157A50" }}>≈ 38 h</div></Card>
       </Grid>
 
+      <Fill><Scroll>
       <Grid $min={300} $gap={12}>
         {automations.map((a) => (
           <Item key={a.id} style={a.enabled ? undefined : { background: "#F8F3F0", borderStyle: "dashed" }}>
@@ -77,8 +78,9 @@ export function Automation() {
           </Item>
         ))}
       </Grid>
+      </Scroll></Fill>
 
-      <Card>
+      <Card $pad={14} style={{ flexShrink: 0 }}>
         <Row $gap={12}>
           <span style={{ width: 42, height: 42, borderRadius: 14, display: "grid", placeItems: "center", background: "#FCEBDD", color: "#8F4A17", flexShrink: 0 }}><FiBell /></span>
           <div><b style={{ color: "#24152F" }}>Notificações para a equipe</b><Muted style={{ display: "block", fontSize: 14 }}>A equipe recebe alertas de novos leads, faltas, pagamentos atrasados e pacientes no farol crítico.</Muted></div>

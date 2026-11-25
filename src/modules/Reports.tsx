@@ -5,12 +5,13 @@ import styled from "styled-components";
 import { FiDownload, FiUsers, FiTrendingUp, FiDollarSign, FiCalendar, FiActivity, FiStar } from "react-icons/fi";
 import { useStore, brl } from "@/lib/store";
 import { monthly, origins, serviceMetrics, salesMetrics, funnel } from "@/data/mock";
-import { Page, PageHead, Card, CardHead, Button, Bars, Segmented, Grid, Muted, Spark, Badge } from "@/components/ui";
+import { Page, PageHead, Card, CardHead, Button, Bars, Segmented, Grid, Muted, Spark, Badge, Fill, Scroll } from "@/components/ui";
 
 const Rep = styled(Card)`
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  .sp { @media (min-width: 1080px) and (max-height: 900px) { display: none; } }
   .ic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: ${({ theme }) => theme.gradientSoft}; color: ${({ theme }) => theme.colors.purple}; svg { width: 20px; height: 20px; } }
   h3 { font-size: 16px; }
   p { font-size: 13.5px; color: ${({ theme }) => theme.colors.muted}; }
@@ -71,37 +72,41 @@ export function Reports() {
         <Segmented label="Período" value={period} onChange={setPeriod} options={[{ value: "mes", label: "Mês" }, { value: "tri", label: "Trimestre" }, { value: "sem", label: "Semestre" }]} />
       </PageHead>
 
-      <Grid $min={200} $gap={10}>
-        <Card><Muted>Faturamento</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#24152F" }}>{brl(revenue)}</div></Card>
-        <Card><Muted>Lucro</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#157A50" }}>{brl(profit)}</div></Card>
-        <Card><Muted>Novos pacientes</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#24152F" }}>{period === "mes" ? 41 : period === "tri" ? 118 : 224}</div></Card>
-        <Card><Muted>Metas do contrato</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#24152F" }}>{serviceMetrics.filter((m) => m.ok).length}/12 <Badge $t="green">na meta</Badge></div></Card>
+      <Grid $min={200} $gap={10} style={{ flexShrink: 0 }}>
+        <Card $pad={12}><Muted>Faturamento</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#24152F" }}>{brl(revenue)}</div></Card>
+        <Card $pad={12}><Muted>Lucro</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#157A50" }}>{brl(profit)}</div></Card>
+        <Card $pad={12}><Muted>Novos pacientes</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#24152F" }}>{period === "mes" ? 41 : period === "tri" ? 118 : 224}</div></Card>
+        <Card $pad={12}><Muted>Metas do contrato</Muted><div style={{ fontSize: 22, fontWeight: 700, color: "#24152F" }}>{serviceMetrics.filter((m) => m.ok).length}/12 <Badge $t="green">na meta</Badge></div></Card>
       </Grid>
 
-      <Grid $min={300} $gap={14}>
-        <Card>
+      <Fill $cols="minmax(0, 1fr) minmax(0, 1.5fr)">
+      <div style={{ display: "grid", gap: 14, gridTemplateRows: "auto auto", alignContent: "start" }}>
+        <Card $pad={14}>
           <CardHead><h2>Faturamento por mês</h2></CardHead>
-          <Bars data={monthly.map((m) => ({ label: m.m, a: m.in }))} fmt={(v) => brl(v)} height={190} />
+          <Bars data={monthly.map((m) => ({ label: m.m, a: m.in }))} fmt={(v) => brl(v)} height={150} />
         </Card>
-        <Card>
+        <Card $pad={14}>
           <CardHead><h2>De onde vêm os pacientes</h2><small>% dos novos</small></CardHead>
           {origins.map((o) => (
             <OriginRow key={o.label}><span>{o.label}</span><div className="bar"><div className="fill" style={{ width: `${o.value * 2}%` }} /></div><b>{o.value}%</b></OriginRow>
           ))}
         </Card>
-      </Grid>
+      </div>
 
-      <Grid $min={260} $gap={12}>
+      <Scroll>
+      <Grid $min={250} $gap={12}>
         {reports.map((r) => (
           <Rep key={r.title}>
             <span className="ic"><r.Icon /></span>
             <div><h3>{r.title}</h3><p>{r.desc}</p></div>
             <span className="big">{r.big}</span>
-            <Spark data={r.trend} />
+            <div className="sp"><Spark data={r.trend} /></div>
             <Button $v="ghost" $sm onClick={() => download(r.title.toLowerCase().replace(/[^a-z]+/g, "-"), r.rows())}><FiDownload /> Baixar planilha</Button>
           </Rep>
         ))}
       </Grid>
+      </Scroll>
+      </Fill>
     </Page>
   );
 }

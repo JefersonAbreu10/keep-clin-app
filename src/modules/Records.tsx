@@ -5,7 +5,7 @@ import styled, { createGlobalStyle } from "styled-components";
 import { FiPlus, FiEdit2, FiPenTool, FiPrinter, FiTrash2, FiLock, FiFileText, FiChevronRight } from "react-icons/fi";
 import { useStore, fmtDate, uid, initials } from "@/lib/store";
 import { professionals, type MedicalRecord } from "@/data/mock";
-import { Page, PageHead, Card, Button, IconBtn, Badge, Modal, Field, Grid, Muted, Row, Search, Segmented, Empty, Avatar, LogoMark } from "@/components/ui";
+import { Page, PageHead, Card, Button, IconBtn, Badge, Modal, Field, Grid, Muted, Row, Search, Segmented, Empty, Avatar, LogoMark, Fill, Scroll } from "@/components/ui";
 
 const PrintStyle = createGlobalStyle`
   @media print {
@@ -166,13 +166,14 @@ export function Records() {
         <Button onClick={() => setEdit(blank())}><FiPlus /> Novo documento</Button>
       </PageHead>
 
-      <Card $pad={12}>
+      <Card $pad={12} style={{ flexShrink: 0 }}>
         <Row $wrap $gap={10}>
           <Search value={q} onChange={setQ} placeholder="Buscar por paciente ou título" />
           <Segmented label="Tipo de documento" value={f} onChange={setF} options={[{ value: "todos", label: "Todos" }, { value: "Receituário", label: "Receituários" }, { value: "Evolução", label: "Evoluções" }, { value: "Atestado", label: "Atestados" }]} />
         </Row>
       </Card>
 
+      <Fill><Scroll>
       {list.length === 0 ? <Empty>Nenhum documento encontrado.</Empty> : (
         <List>
           {list.map((r) => (
@@ -190,6 +191,7 @@ export function Records() {
           ))}
         </List>
       )}
+      </Scroll></Fill>
 
       {view && (
         <Modal title={view.kind} onClose={() => setView(null)} wide

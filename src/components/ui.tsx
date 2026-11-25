@@ -11,7 +11,36 @@ export const Page = styled.div`
   display: flex;
   flex-direction: column;
   gap: 14px;
-  ${({ theme }) => theme.bp.md} { gap: 20px; }
+  ${({ theme }) => theme.bp.md} { gap: 16px; }
+  ${({ theme }) => theme.bp.lg} { height: 100%; min-height: 0; gap: 14px; }
+`;
+
+/* No computador, ocupa o espaço que sobra da tela (sem rolar a página). */
+export const Fill = styled.div<{ $cols?: string; $gap?: number }>`
+  display: grid;
+  gap: ${({ $gap = 14 }) => $gap}px;
+  min-width: 0;
+  ${({ theme }) => theme.bp.lg} {
+    flex: 1;
+    min-height: 0;
+    ${({ $cols }) => ($cols ? `grid-template-columns: ${$cols};` : "")}
+    > * { min-height: 0; }
+  }
+`;
+
+/* Lista que rola por dentro do quadro no computador. */
+export const Scroll = styled.div.attrs({ tabIndex: 0 })`
+  min-width: 0;
+  ${({ theme }) => theme.bp.lg} {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-right: -6px;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #D9CED4 transparent;
+  }
 `;
 
 const HeadWrap = styled.div`
@@ -20,8 +49,9 @@ const HeadWrap = styled.div`
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  h1 { font-size: 22px; ${({ theme }) => theme.bp.md} { font-size: 28px; } }
+  h1 { font-size: 22px; ${({ theme }) => theme.bp.md} { font-size: 26px; } ${({ theme }) => theme.bp.lg} { font-size: 23px; } }
   p { margin-top: 2px; font-size: 14px; color: ${({ theme }) => theme.colors.muted}; }
+  ${({ theme }) => theme.bp.lg} { flex-shrink: 0; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 `;
 
@@ -37,14 +67,15 @@ export function PageHead({ title, sub, children }: { title: string; sub?: string
   );
 }
 
-export const Card = styled.section<{ $pad?: number }>`
+export const Card = styled.section<{ $pad?: number; $fill?: boolean }>`
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radius.lg};
   box-shadow: ${({ theme }) => theme.shadow.sm};
   padding: ${({ $pad = 16 }) => $pad}px;
   min-width: 0;
-  ${({ theme }) => theme.bp.md} { padding: ${({ $pad = 16 }) => $pad + 4}px; }
+  ${({ theme }) => theme.bp.md} { padding: ${({ $pad = 16 }) => $pad + 2}px; }
+  ${({ theme, $fill }) => $fill && css`${theme.bp.lg} { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }`}
 `;
 
 export const CardHead = styled.div`
@@ -53,6 +84,7 @@ export const CardHead = styled.div`
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
+  flex-shrink: 0;
   h2, h3 { font-size: 16px; }
   small { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
 `;
@@ -217,8 +249,9 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 const SearchWrap = styled.label`
   position: relative;
   display: flex;
-  flex: 1;
+  flex: 1 1 180px;
   min-width: 180px;
+  max-height: 46px;
   svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: ${({ theme }) => theme.colors.muted}; }
   input {
     width: 100%;
