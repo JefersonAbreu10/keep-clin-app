@@ -32,8 +32,8 @@ const Fab = styled.button`
   right: 14px;
   bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
-  width: 62px;
-  height: 62px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -46,7 +46,7 @@ const Fab = styled.button`
   &:active { transform: scale(.94); }
   .tip {
     position: absolute;
-    right: 70px;
+    right: 64px;
     top: 50%;
     transform: translateY(-50%);
     padding: 6px 12px;
@@ -169,7 +169,7 @@ export function Luna() {
   // Mostra o balão "Fale com a Luna" por alguns segundos na primeira abertura
   useEffect(() => {
     const t1 = setTimeout(() => setTip(true), 2500);
-    const t2 = setTimeout(() => setTip(false), 9000);
+    const t2 = setTimeout(() => setTip(false), 6500);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
 
@@ -203,7 +203,7 @@ export function Luna() {
     <>
       {!open && (
         <Fab onClick={() => { setOpen(true); setTip(false); }} aria-label="Abrir a Luna, assistente virtual" aria-haspopup="dialog">
-          <LunaRobot size={44} />
+          <LunaRobot size={40} />
           {tip && <span className="tip">Olá! Eu sou a Luna 👋</span>}
         </Fab>
       )}

@@ -32,7 +32,13 @@ const TxList = styled.ul`
   .d b { display: block; font-size: 14.5px; color: ${({ theme }) => theme.colors.ink}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .d span { font-size: 12.5px; color: ${({ theme }) => theme.colors.muted}; }
   .v { text-align: right; flex-shrink: 0; }
-  .v b { display: block; font-size: 14.5px; }
+  .v b { display: block; font-size: 14.5px; white-space: nowrap; }
+  .v button { min-height: 40px; display: inline-flex; align-items: center; }
+  @media (max-width: 559px) {
+    li { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-items: start; }
+    .d b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .v { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+  }
 `;
 
 const colors = ["#6F3E90", "#EC9453", "#BA726C", "#3B1F4F", "#D8B4A0", "#9C7BB5"];
@@ -87,7 +93,7 @@ export function Finance() {
       <Two>
         <div className="left">
         <Card $fill>
-          <CardHead><h2>Entradas x saídas</h2><Row $gap={12}><Muted><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "#B07090", marginRight: 6 }} />Entradas</Muted><Muted><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "#E3D6DE", marginRight: 6 }} />Saídas</Muted></Row></CardHead>
+          <CardHead style={{ flexWrap: "wrap", rowGap: 6 }}><h2>Entradas x saídas</h2><Row $gap={12} style={{ flexWrap: "nowrap" }}><Muted style={{ display: "inline-flex", alignItems: "center", whiteSpace: "nowrap" }}><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "#B07090", marginRight: 6 }} />Entradas</Muted><Muted style={{ display: "inline-flex", alignItems: "center", whiteSpace: "nowrap" }}><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "#E3D6DE", marginRight: 6 }} />Saídas</Muted></Row></CardHead>
           <div style={{ flex: 1, minHeight: 0, display: "flex" }}><div style={{ width: "100%", alignSelf: "stretch" }}><Bars data={monthly.map((m) => ({ label: m.m, a: m.in, b: m.out }))} fmt={(v) => brl(v)} height={160} /></div></div>
         </Card>
         <Card $fill>
@@ -120,7 +126,7 @@ export function Finance() {
                 <div className="v">
                   <b style={{ color: t.kind === "entrada" ? "#157A50" : "#24152F" }}>{t.kind === "entrada" ? "+" : "−"} {brl(t.value)}</b>
                   {t.status === "pago" ? <Badge $t="green">Pago</Badge> : (
-                    <button onClick={() => { set("txns", (ts) => ts.map((x) => (x.id === t.id ? { ...x, status: "pago" } : x))); toast("Marcado como pago"); }} style={{ minHeight: 32 }} aria-label={`Marcar ${t.desc} como pago`}>
+                    <button onClick={() => { set("txns", (ts) => ts.map((x) => (x.id === t.id ? { ...x, status: "pago" } : x))); toast("Marcado como pago"); }} aria-label={`Marcar ${t.desc} como pago`}>
                       <Badge $t={stTone[t.status]}>{t.status === "pendente" ? "Pendente" : "Atrasado"} · <FiCheck /> pagar</Badge>
                     </button>
                   )}

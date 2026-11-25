@@ -117,8 +117,9 @@ const DemoCard = styled.div`
 
 const Main = styled.main`
   min-width: 0;
-  padding: 0 14px calc(86px + env(safe-area-inset-bottom, 0px));
-  ${({ theme }) => theme.bp.md} { padding: 0 22px 96px; }
+  padding: 0 14px calc(150px + env(safe-area-inset-bottom, 0px));
+  ${({ theme }) => theme.bp.md} { padding: 0 22px 150px; }
+  @media (max-width: 359px) { padding-left: 10px; padding-right: 10px; }
   ${({ theme }) => theme.bp.lg} {
     display: flex;
     flex-direction: column;
@@ -152,6 +153,7 @@ const Top = styled.header`
   background: rgba(248, 243, 240, .9);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
+  @media (max-width: 359px) { margin: 0 -10px 12px; padding-left: 6px; padding-right: 6px; gap: 4px; }
   ${({ theme }) => theme.bp.md} { margin: 0 -22px 16px; padding: 10px 22px; }
   ${({ theme }) => theme.bp.lg} { position: static; flex-shrink: 0; margin: 0 -22px 14px; padding: 10px 22px; min-height: 60px; }
   ${({ theme }) => theme.bp.xl} { margin: 0 -28px 16px; padding: 10px 28px; }
@@ -166,7 +168,7 @@ const DemoPill = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
+  min-height: 40px;
   padding: 0 12px;
   border-radius: 999px;
   font-size: 12.5px;
@@ -175,7 +177,8 @@ const DemoPill = styled.a`
   background: #FCEBDD;
   white-space: nowrap;
   i { width: 7px; height: 7px; border-radius: 50%; background: #EC9453; flex-shrink: 0; }
-  @media (max-width: 380px) { span { display: none; } padding: 0 11px; }
+  .s { display: none; }
+  @media (max-width: 400px) { .l { display: none; } .s { display: inline; } padding: 0 10px; }
 `;
 
 const User = styled.div`
@@ -214,10 +217,11 @@ const Bottom = styled.nav`
     gap: 3px;
     min-height: 56px;
     border-radius: 14px;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
     color: ${({ theme }) => theme.colors.muted};
     svg { width: 22px; height: 22px; }
+    @media (max-width: 359px) { font-size: 10.5px; letter-spacing: -.01em; }
     &[aria-current="page"] { color: ${({ theme }) => theme.colors.purple}; }
     &[aria-current="page"]::before {
       content: ""; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px;
@@ -269,6 +273,7 @@ const Toast = styled.div`
   font-size: 14px;
   font-weight: 500;
   box-shadow: ${({ theme }) => theme.shadow.lg};
+  @media (max-width: 1079px) { left: 14px; right: 82px; transform: none; max-width: none; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   ${({ theme }) => theme.bp.lg} { bottom: 24px; }
 `;
 
@@ -333,7 +338,7 @@ export function Shell({ route, children }: { route: RouteKey; children: ReactNod
             <b>{current.label}</b>
             <small>{today}</small>
           </div>
-          <DemoPill href="#sobre" aria-label="Demonstração: saiba mais"><i aria-hidden /><span>Demonstração</span></DemoPill>
+          <DemoPill href="#sobre" aria-label="Demonstração: saiba mais"><i aria-hidden /><span className="l">Demonstração</span><span className="s">Demo</span></DemoPill>
           <User>
             <span className="av">RL</span>
             <div><b>Dra. Renata</b><span>Administradora</span></div>

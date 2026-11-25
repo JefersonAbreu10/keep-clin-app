@@ -64,6 +64,8 @@ const Head = styled.div`
   .who { flex: 1; min-width: 180px; }
   h2 { font-size: 19px; }
   .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 559px) { .acts { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .acts > * { min-width: 0; justify-content: center; padding-left: 4px; padding-right: 4px; gap: 6px; } }
+  @media (max-width: 399px) { .acts > * svg { display: none; } }
   .back { ${({ theme }) => theme.bp.md} { display: none; } }
 `;
 

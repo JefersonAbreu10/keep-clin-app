@@ -32,6 +32,7 @@ const Kpi = styled.a`
   b { font-size: 21px; color: ${({ theme }) => theme.colors.ink}; line-height: 1.15; }
   span { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
   em { font-style: normal; font-size: 12.5px; font-weight: 600; color: ${({ theme }) => theme.colors.green}; }
+  @media (max-width: 399px) { padding: 12px; b { font-size: 19px; } span { font-size: 12.5px; line-height: 1.3; } em { font-size: 12px; line-height: 1.3; } .ic { width: 32px; height: 32px; } }
   ${({ theme }) => theme.bp.lg} {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -65,7 +66,7 @@ const MetricCard = styled.article`
   .ok { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
   .v { font-size: 20px; font-weight: 700; color: ${({ theme }) => theme.colors.ink}; line-height: 1.2; }
   .l { font-size: 12px; line-height: 1.3; color: ${({ theme }) => theme.colors.text}; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .g { font-size: 11.5px; color: ${({ theme }) => theme.colors.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g { font-size: 12px; color: ${({ theme }) => theme.colors.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sp { margin: 2px 0; }
   ${short} { .sp { display: none; } .l { min-height: 0; -webkit-line-clamp: 1; } }
 `;

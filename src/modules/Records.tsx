@@ -62,7 +62,7 @@ const Doc = styled.article`
   .sign { margin-top: 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .sign img { height: 70px; width: auto; }
   .line { width: 220px; border-top: 1px solid ${({ theme }) => theme.colors.ink}; margin-top: 4px; padding-top: 4px; font-size: 13px; }
-  .stamp { margin-top: 8px; font-size: 11.5px; color: ${({ theme }) => theme.colors.green}; font-weight: 600; }
+  .stamp { margin-top: 8px; font-size: 12px; color: ${({ theme }) => theme.colors.green}; font-weight: 600; }
 `;
 
 const ItemRow = styled.div`

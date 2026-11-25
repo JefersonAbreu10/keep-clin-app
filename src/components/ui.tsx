@@ -162,6 +162,7 @@ export const Badge = styled.span<{ $t?: Tone }>`
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
+  svg { width: 13px; height: 13px; flex-shrink: 0; }
   ${({ $t = "gray", theme }) => {
     const m: Record<Tone, [string, string]> = {
       green: [theme.colors.greenSoft, theme.colors.green],
@@ -278,6 +279,7 @@ const SegWrap = styled.div`
   padding: 4px;
   gap: 2px;
   border-radius: ${({ theme }) => theme.radius.pill};
+  @media (max-width: 819px) { flex-wrap: wrap; border-radius: 16px; overflow: visible; button { flex: 1 0 auto; } }
   background: ${({ theme }) => theme.colors.soft};
   overflow-x: auto;
   max-width: 100%;
@@ -307,8 +309,9 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 
 const ToggleBtn = styled.button<{ $on: boolean }>`
   position: relative;
-  width: 50px;
-  height: 30px;
+  width: 52px;
+  height: 32px;
+  &::before { content: ""; position: absolute; inset: -8px -4px; }
   flex-shrink: 0;
   border-radius: 999px;
   background: ${({ $on, theme }) => ($on ? theme.colors.green : "#D9CED4")};
@@ -317,7 +320,7 @@ const ToggleBtn = styled.button<{ $on: boolean }>`
     content: "";
     position: absolute;
     top: 3px; left: 3px;
-    width: 24px; height: 24px;
+    width: 26px; height: 26px;
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 2px 6px rgba(0,0,0,.2);
@@ -369,7 +372,8 @@ const Sheet = styled.div<{ $wide?: boolean }>`
     h2 { font-size: 18px; }
   }
   .body { padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; }
-  footer { padding: 12px 20px 16px; border-top: 1px solid ${({ theme }) => theme.colors.line}; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  footer { padding: 12px 16px 14px; border-top: 1px solid ${({ theme }) => theme.colors.line}; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; @media (max-width: 559px) { > * { flex: 1 1 auto; } } }
+  @media (max-width: 559px) { .body { padding: 16px; } header { padding-left: 16px; } }
   &::before {
     content: "";
     align-self: center;

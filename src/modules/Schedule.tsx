@@ -17,7 +17,9 @@ const Week = styled.div`
   &::-webkit-scrollbar { display: none; }
   button {
     flex: 1 0 60px;
+    min-height: 64px;
     scroll-snap-align: start;
+    @media (max-width: 559px) { flex-basis: 50px; padding: 7px 4px; b { font-size: 18px; } }
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -34,6 +36,10 @@ const Week = styled.div`
   }
 `;
 
+const WeekCard = styled(Row)`
+  @media (max-width: 419px) { .wk { display: none; } }
+`;
+
 const Layout = styled(Fill)`
   ${({ theme }) => theme.bp.lg} { grid-template-columns: minmax(0, 1fr) 300px; }
 `;
@@ -42,6 +48,7 @@ const Slot = styled.li<{ $st: Appointment["status"] }>`
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 12px;
+  @media (max-width: 559px) { grid-template-columns: 1fr; gap: 6px; .time { display: flex; gap: 8px; align-items: baseline; } .time small { display: inline; } }
   padding: 12px 0;
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
   &:last-child { border-bottom: 0; }
@@ -59,6 +66,7 @@ const Slot = styled.li<{ $st: Appointment["status"] }>`
   .who b { display: block; font-size: 14.5px; color: ${({ theme }) => theme.colors.ink}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .who span { font-size: 12.5px; color: ${({ theme }) => theme.colors.muted}; }
   .acts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  @media (max-width: 559px) { .acts { display: grid; grid-template-columns: 1fr 1fr; } .acts > * { width: 100%; justify-content: center; min-height: 40px; padding-left: 8px; padding-right: 8px; } }
 `;
 
 const tone = { confirmado: "green", aguardando: "yellow", cancelado: "gray", concluido: "purple", faltou: "red" } as const;
@@ -109,9 +117,9 @@ export function Schedule() {
         <Button onClick={() => setForm({ id: uid(), patientId: "", date: day, time: "09:00", duration: 40, type: "Consulta", professional: professionals[0], status: "aguardando", value: 250 })}><FiPlus /> Agendar</Button>
       </PageHead>
 
-      <Card $pad={10} style={{ flexShrink: 0 }}>
-        <Row $gap={6}>
-          <IconBtn onClick={() => setOffset((o) => o - 7)} aria-label="Semana anterior"><FiChevronLeft /></IconBtn>
+      <Card $pad={8} style={{ flexShrink: 0 }}>
+        <WeekCard $gap={4} style={{ flexWrap: "nowrap" }}>
+          <IconBtn className="wk" onClick={() => setOffset((o) => o - 7)} aria-label="Semana anterior"><FiChevronLeft /></IconBtn>
           <Week role="group" aria-label="Escolher dia" ref={weekRef}>
             {days.map((d) => {
               const k = iso(d);
@@ -125,8 +133,8 @@ export function Schedule() {
               );
             })}
           </Week>
-          <IconBtn onClick={() => setOffset((o) => o + 7)} aria-label="Próxima semana"><FiChevronRight /></IconBtn>
-        </Row>
+          <IconBtn className="wk" onClick={() => setOffset((o) => o + 7)} aria-label="Próxima semana"><FiChevronRight /></IconBtn>
+        </WeekCard>
       </Card>
 
       <Layout>
