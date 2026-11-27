@@ -54,7 +54,7 @@ export function Reports() {
   const reports = [
     { Icon: FiActivity, title: "Atendimento (12 métricas)", desc: "Indicadores do contrato com meta e resultado.", big: `${serviceMetrics.filter((m) => m.ok).length}/12 na meta`, trend: [8, 9, 9, 10, 10, 11, 11],
       rows: () => [["Indicador", "Descrição", "Resultado", "Meta", "Situação"], ...serviceMetrics.map((m) => [m.key, m.hint, m.value, m.goal, m.ok ? "Na meta" : "Atenção"])] },
-    { Icon: FiTrendingUp, title: "Vendas e conversão", desc: "Leads, ligações, agendamentos e ticket médio.", big: `${Math.round((funnel[3].value / funnel[0].value) * 100)}% de conversão`, trend: [24, 27, 29, 31, 34, 36, 38],
+    { Icon: FiTrendingUp, title: "Vendas e conversão", desc: "Leads, ligações, agendamentos e ticket médio.", big: `${Math.round((funnel[3].value / funnel[0].value) * 100)}% agendam · ${Math.round((funnel[4].value / funnel[0].value) * 100)}% comparecem`, trend: [24, 27, 29, 31, 34, 36, 38],
       rows: () => [["Indicador", "Resultado", "Meta"], ...salesMetrics.map((m) => [m.label, m.value, m.goal])] },
     { Icon: FiDollarSign, title: "Financeiro", desc: "Entradas, saídas e lucro por mês.", big: brl(revenue), trend: shown.map((m) => m.in),
       rows: () => [["Data", "Descrição", "Categoria", "Tipo", "Valor", "Situação"], ...txns.map((t) => [t.date, t.desc, t.category, t.kind, t.value, t.status])] },

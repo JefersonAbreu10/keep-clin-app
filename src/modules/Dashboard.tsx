@@ -210,7 +210,11 @@ export function Dashboard() {
                 <div className="bar"><div className="fill" style={{ width: `${Math.max(22, (f.value / funnel[0].value) * 100)}%` }}>{f.value}</div></div>
               </FunnelRow>
             ))}
-            <Muted style={{ display: "block", marginTop: 10 }}>Conversão lead → consulta: <b style={{ color: "#24152F" }}>{Math.round((funnel[3].value / funnel[0].value) * 100)}%</b></Muted>
+            <Muted style={{ display: "block", marginTop: 10 }}>
+              Lead → agendamento: <b style={{ color: "#24152F" }}>{Math.round((funnel[3].value / funnel[0].value) * 100)}%</b>
+              {" · "}
+              Lead → comparecimento: <b style={{ color: "#24152F" }}>{Math.round((funnel[4].value / funnel[0].value) * 100)}%</b>
+            </Muted>
           </Scroll>
         </Card>
       </Bottom>
