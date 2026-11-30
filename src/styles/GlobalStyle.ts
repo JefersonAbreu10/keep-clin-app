@@ -5,7 +5,7 @@ import { createGlobalStyle } from "styled-components";
 export const GlobalStyle = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root { color-scheme: light; }
-  @media (prefers-color-scheme: dark) { :root { color-scheme: light; } html, body { background-color: #F8F3F0; } }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: light; } html, body { background-color: #F8F3F0; color: #3F3049; } }
   html { color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
