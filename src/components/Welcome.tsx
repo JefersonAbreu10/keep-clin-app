@@ -6,7 +6,6 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { FiCheck, FiZap } from "react-icons/fi";
 import { Modal, Button, LogoMark } from "./ui";
 
-const KEY = "keepclin-welcome-seen";
 export const openWelcome = () => window.dispatchEvent(new Event("keepclin:welcome"));
 
 const automations = [
@@ -63,16 +62,15 @@ export function Welcome() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    try { if (!localStorage.getItem(KEY)) setOpen(true); } catch { setOpen(true); }
+    // Aparece sempre que a pessoa abre o aplicativo (inclusive no iPhone, que guarda abas abertas).
+    // Nada é gravado no aparelho, então ao sair e entrar de novo o aviso volta.
+    setOpen(true);
     const on = () => setOpen(true);
     window.addEventListener("keepclin:welcome", on);
     return () => window.removeEventListener("keepclin:welcome", on);
   }, []);
 
-  const close = () => {
-    try { localStorage.setItem(KEY, "1"); } catch {}
-    setOpen(false);
-  };
+  const close = () => setOpen(false);
 
   if (!open) return null;
   return (
