@@ -4,7 +4,9 @@ import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { color-scheme: only light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  :root { color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: light; } html, body { background-color: #F8F3F0; } }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
     background: ${({ theme }) => theme.colors.bg};

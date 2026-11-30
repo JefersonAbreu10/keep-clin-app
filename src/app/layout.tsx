@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#F8F3F0",
-  colorScheme: "only light",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -69,6 +69,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={poppins.variable}>
       <head>
+        <meta name="supported-color-schemes" content="light" />
+        <meta name="darkreader-lock" />
+        <meta name="color-scheme" content="light" />
         <script dangerouslySetInnerHTML={{ __html: POLYFILLS }} />
       </head>
       <body>
