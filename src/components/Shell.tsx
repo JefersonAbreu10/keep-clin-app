@@ -28,8 +28,6 @@ export const routes: { key: RouteKey; label: string; short: string; Icon: IconTy
   { key: "sobre", label: "Sobre a demonstração", short: "Sobre", Icon: FiInfo, group: "Configurações" },
 ];
 
-const bottomKeys: RouteKey[] = ["painel", "pacientes", "agenda", "atendimento", "vendas"];
-
 /* ---------- estrutura ---------- */
 
 const Wrap = styled.div`
@@ -120,8 +118,8 @@ const DemoCard = styled.div`
 
 const Main = styled.main`
   min-width: 0;
-  padding: 0 14px calc(150px + env(safe-area-inset-bottom, 0px));
-  ${({ theme }) => theme.bp.md} { padding: 0 22px 150px; }
+  padding: 0 14px calc(96px + env(safe-area-inset-bottom, 0px));
+  ${({ theme }) => theme.bp.md} { padding: 0 22px calc(104px + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 359px) { padding-left: 10px; padding-right: 10px; }
   ${({ theme }) => theme.bp.lg} {
     display: flex;
@@ -200,41 +198,6 @@ const User = styled.div`
   }
 `;
 
-/* Barra inferior (celular e tablet) */
-const Bottom = styled.nav`
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 60;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
-  background: rgba(255, 255, 255, .95);
-  backdrop-filter: blur(16px);
-  border-top: 1px solid ${({ theme }) => theme.colors.line};
-  ${({ theme }) => theme.bp.lg} { display: none; }
-  a {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    min-height: 56px;
-    border-radius: 14px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.colors.muted};
-    svg { width: 22px; height: 22px; }
-    @media (max-width: 359px) { font-size: 10.5px; letter-spacing: -.01em; }
-    &[aria-current="page"] { color: ${({ theme }) => theme.colors.purple}; }
-    &[aria-current="page"]::before {
-      content: ""; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px;
-      background: ${({ theme }) => theme.gradient};
-    }
-  }
-  .dot { position: absolute; top: 5px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 10.5px; display: grid; place-items: center; color: #fff; background: #C9353A; }
-`;
-
 /* Menu hambúrguer (gaveta lateral) */
 const fade = keyframes`from{opacity:0}to{opacity:1}`;
 const slideIn = keyframes`from{transform:translateX(-100%)}to{transform:none}`;
@@ -243,9 +206,11 @@ const Drawer = styled.div`
   inset: 0;
   z-index: 95;
   background: rgba(36, 21, 47, .42);
+  cursor: pointer; /* o iPhone só entende toque em áreas "clicáveis" */
   animation: ${fade} .2s ease;
   ${({ theme }) => theme.bp.lg} { display: none; }
   .panel {
+    cursor: auto;
     position: absolute;
     top: 0; bottom: 0; left: 0;
     width: min(86vw, 330px);
@@ -266,7 +231,7 @@ const Drawer = styled.div`
 const Toast = styled.div`
   position: fixed;
   left: 50%;
-  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 120;
   transform: translateX(-50%);
   max-width: calc(100vw - 32px);
@@ -277,7 +242,7 @@ const Toast = styled.div`
   font-size: 14px;
   font-weight: 500;
   box-shadow: ${({ theme }) => theme.shadow.lg};
-  @media (max-width: 1079px) { left: 14px; right: 82px; transform: none; max-width: none; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  @media (max-width: 1079px) { left: 14px; right: 82px; transform: none; max-width: none; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   ${({ theme }) => theme.bp.lg} { bottom: 24px; }
 `;
 
@@ -290,6 +255,7 @@ export function Shell({ route, children }: { route: RouteKey; children: ReactNod
   const unread = (k: "atendimento" | "vendas") => chats.filter((c) => c.kind === k).reduce((s, c) => s + c.unread, 0);
   const badge = (k: RouteKey) => (k === "atendimento" || k === "vendas" ? unread(k) : 0);
 
+  useEffect(() => { (window as unknown as { __kcReady?: boolean }).__kcReady = true; }, []);
   useEffect(() => { setMenu(false); }, [route]);
   useEffect(() => {
     if (!menu) return;
@@ -351,21 +317,8 @@ export function Shell({ route, children }: { route: RouteKey; children: ReactNod
         <Content>{children}</Content>
       </Main>
 
-      <Bottom aria-label="Atalhos">
-        {bottomKeys.map((k) => {
-          const r = routes.find((x) => x.key === k)!;
-          return (
-            <a key={k} href={`#${k}`} aria-current={route === k ? "page" : undefined}>
-              <r.Icon aria-hidden />
-              {r.short}
-              {badge(k) > 0 && <span className="dot" aria-label={`${badge(k)} não lidas`}>{badge(k)}</span>}
-            </a>
-          );
-        })}
-      </Bottom>
-
       {menu && (
-        <Drawer onMouseDown={(e) => e.target === e.currentTarget && setMenu(false)}>
+        <Drawer onClick={(e) => e.target === e.currentTarget && setMenu(false)}>
           <div className="panel" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="head">
               {brand}

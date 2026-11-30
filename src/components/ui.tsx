@@ -346,13 +346,17 @@ const Overlay = styled.div`
   align-items: flex-end;
   justify-content: center;
   background: rgba(36, 21, 47, .45);
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
+  cursor: pointer; /* o iPhone só entende toque em áreas "clicáveis" */
   animation: ${fade} .2s ease;
   ${({ theme }) => theme.bp.md} { align-items: center; padding: 24px; }
 `;
 
 const Sheet = styled.div<{ $wide?: boolean }>`
+  cursor: auto;
   width: 100%;
+  max-height: 92vh;
   max-height: 92svh;
   display: flex;
   flex-direction: column;
@@ -396,7 +400,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); prev?.focus?.(); };
   }, [onClose]);
   return (
-    <Overlay onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <Overlay onClick={(e) => e.target === e.currentTarget && onClose()}>
       <Sheet role="dialog" aria-modal="true" aria-labelledby={id} $wide={wide} ref={ref}>
         <header>
           <h2 id={id}>{title}</h2>

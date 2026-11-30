@@ -15,9 +15,10 @@ export const GlobalStyle = createGlobalStyle`
     overflow-x: hidden;
   }
   img, svg { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
+  a { color: inherit; text-decoration: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  [role="button"], label, summary, input, select, textarea { touch-action: manipulation; }
   button, input, select, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; border: 0; background: none; touch-action: manipulation; -webkit-appearance: none; appearance: none; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; border: 0; background: none; touch-action: manipulation; -webkit-appearance: none; appearance: none; }
   ul, ol { list-style: none; }
   h1, h2, h3, h4 { color: ${({ theme }) => theme.colors.ink}; line-height: 1.25; letter-spacing: -0.01em; }
   input, select, textarea { font-size: 16px; } /* evita zoom automático no iPhone */

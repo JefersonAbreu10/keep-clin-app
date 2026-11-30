@@ -129,14 +129,15 @@ const ChatWrap = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   > * { min-width: 0; }
-  height: calc(100svh - 252px - env(safe-area-inset-bottom, 0px));
+  height: calc(100vh - 190px - env(safe-area-inset-bottom, 0px));
+  height: calc(100svh - 190px - env(safe-area-inset-bottom, 0px));
   min-height: 440px;
   background: #fff;
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radius.lg};
   box-shadow: ${({ theme }) => theme.shadow.sm};
   overflow: hidden;
-  ${({ theme }) => theme.bp.md} { grid-template-columns: 300px minmax(0, 1fr); height: calc(100svh - 250px); }
+  ${({ theme }) => theme.bp.md} { grid-template-columns: 300px minmax(0, 1fr); height: calc(100vh - 190px); height: calc(100svh - 190px); }
   ${({ theme }) => theme.bp.lg} { grid-template-columns: 320px minmax(0, 1fr); height: auto; flex: 1; min-height: 0; }
 `;
 

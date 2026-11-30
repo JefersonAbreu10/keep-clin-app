@@ -30,7 +30,7 @@ const dots = keyframes`0%,80%,100%{opacity:.25}40%{opacity:1}`;
 const Fab = styled.button`
   position: fixed;
   right: 14px;
-  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   width: 56px;
   height: 56px;
@@ -70,6 +70,7 @@ const Panel = styled.div`
   position: fixed;
   z-index: 110;
   inset: auto 0 0 0;
+  height: min(88vh, 640px);
   height: min(88svh, 640px);
   display: flex;
   flex-direction: column;
@@ -81,6 +82,7 @@ const Panel = styled.div`
   ${({ theme }) => theme.bp.md} {
     inset: auto 24px 24px auto;
     width: 400px;
+    height: min(640px, calc(100vh - 48px));
     height: min(640px, calc(100svh - 48px));
     border-radius: 24px;
     border: 1px solid ${({ theme }) => theme.colors.line};
