@@ -4,7 +4,7 @@ import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  html { color-scheme: only light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
     background: ${({ theme }) => theme.colors.bg};
